@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!-- was: <?xml version="1.0" encoding="UTF-8"?> -->
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:p="http://www.springframework.org/schema/p"
+       xmlns:aop="http://www.springframework.org/schema/aop"
+       xmlns:tx="http://www.springframework.org/schema/tx"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-4.0.xsd
+       http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-4.0.xsd
+       http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-4.0.xsd">
+
+    <bean class="org.springframework.web.servlet.mvc.support.ControllerClassNameHandlerMapping"/>
+
+    <!--
+    Most controllers will use the ControllerClassNameHandlerMapping above, but
+    for the index controller we are using ParameterizableViewController, so we must
+    define an explicit mapping for it.
+    -->
+    <bean id="urlMapping" class="org.springframework.web.servlet.handler.SimpleUrlHandlerMapping">
+        <property name="mappings">
+            <props>
+                <prop key="index.htm">indexController</prop>
+                <!--
+                Agregamos otro prop, llamamos al bean
+                -->
+                
+                <prop key="AltaAsignatura.htm">asignatura</prop>
+                <prop key="EditarAsignatura.htm">asignatura</prop>
+                <prop key="EliminarAsignatura.htm">asignatura</prop>
+                <prop key="ListaAsignatura.htm">asignatura</prop>
+                
+                <prop key="AltaAlumnos.htm">alumnos</prop>
+                <prop key="EditarAlumnos.htm">alumnos</prop>
+                <prop key="EliminarAlumno.htm">alumnos</prop>
+                <prop key="ListaAlumnos.htm">alumnos</prop>
+                
+                <prop key="AltaCarrera.htm">carrera</prop>
+                <prop key="EditarCarrera.htm">carrera</prop>
+                <prop key="EliminarCarrera.htm">carrera</prop>
+                <prop key="ListaCarrera.htm">carrera</prop>
+                
+                <prop key="AltaGrupo.htm">grupo</prop>
+                <prop key="EditarGrupo.htm">grupo</prop>
+                <prop key="EliminarGrupo.htm">grupo</prop>
+                <prop key="ListaGrupo.htm">grupo</prop>
+            </props>
+        </property>
+    </bean>
+
+    <bean id="viewResolver"
+          class="org.springframework.web.servlet.view.InternalResourceViewResolver"
+          p:prefix="/WEB-INF/jsp/"
+          p:suffix=".jsp" />
+
+    <!--
+    The index controller.
+    -->
+    <bean name="indexController"
+          class="org.springframework.web.servlet.mvc.ParameterizableViewController"
+          p:viewName="index" />
+    
+    <!--
+    Creamos el Bean por cada tabla
+    <bean name="alumnos" class="Controlador.ControladorAlumnos"/>
+    -->
+    <bean name="asignatura" class="Controlador.ControladorAsignatura"/>
+    <bean name="alumnos" class="Controlador.ControladorAlumnos"/>
+    <bean name="carrera" class="Controlador.ControladorCarrera"/>
+    <bean name="grupo" class="Controlador.ControladorGrupo"/>
+
+</beans>
